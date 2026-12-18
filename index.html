@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PitStopPulse AI | Smart Garage Automation</title>
+<meta name="description" content="Automate vehicle service reminders, customer follow-ups and bookings with PitStopPulse AI.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap');
+
+:root {
+  --navy:#091727;
+  --navy2:#10263b;
+  --teal:#16c5ad;
+  --white:#ffffff;
+  --muted:#a6b4c4;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:#fff;
+  color:#14243a;
+  line-height:1.6;
+}
+
+a {text-decoration:none;color:inherit}
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid #ffffff16;
+}
+
+.navbar {
+  height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-family:Manrope,sans-serif;
+  font-size:22px;
+  font-weight:800;
+}
+
+.logo span {color:var(--teal)}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a {
+  font-size:13px;
+  color:#d0d9e3;
+}
+
+.nav-links a:hover {color:var(--teal)}
+
+.btn {
+  display:inline-block;
+  padding:14px 23px;
+  border-radius:7px;
+  background:var(--teal);
+  color:#05231f;
+  font-weight:800;
+  font-size:13px;
+  border:0;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px #16c5ad40;
+}
+
+.btn-outline {
+  border:1px solid #ffffff50;
+  color:white;
+  background:transparent;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 40%,#116b6555,transparent 35%),
+    linear-gradient(120deg,#091727,#102d43);
+  color:white;
+  padding:105px 0 100px;
+  overflow:hidden;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+}
+
+.eyebrow {
+  color:var(--teal);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(40px,5vw,64px);
+  line-height:1.1;
+  letter-spacing:-2.5px;
+  margin-bottom:25px;
+}
+
+.hero h1 span {color:var(--teal)}
+
+.hero p {
+  color:#b7c4d2;
+  font-size:16px;
+  max-width:530px;
+  margin-bottom:30px;
+}
+
+.actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.hero-note {
+  color:#9cabb9;
+  font-size:11px;
+  margin-top:25px;
+}
+
+/* Dashboard visual */
+
+.dashboard {
+  background:#132b40;
+  border:1px solid #ffffff25;
+  border-radius:17px;
+  padding:25px;
+  box-shadow:0 35px 90px #0006;
+  transform:rotate(-2deg);
+  position:relative;
+}
+
+.dash-head {
+  display:flex;
+  justify-content:space-between;
+  color:#b6c6d4;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:25px;
+}
+
+.live {
+  color:var(--teal);
+}
+
+.dash-title {
+  font-size:21px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.stat {
+  background:#ffffff0d;
+  padding:17px;
+  border-radius:10px;
+}
+
+.stat small {
+  color:#9eafbd;
+  display:block;
+}
+
+.stat strong {
+  display:block;
+  font-size:32px;
+  color:white;
+  margin:5px 0;
+}
+
+.stat span {
+  color:var(--teal);
+  font-size:10px;
+}
+
+.activity {
+  margin-top:25px;
+}
+
+.activity h4 {
+  font-size:10px;
+  color:#8fa1b1;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.activity-item {
+  display:flex;
+  justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid #ffffff15;
+  font-size:12px;
+}
+
+.activity-item span:last-child {
+  color:var(--teal);
+}
+
+/* Sections */
+
+section.content {
+  padding:95px 0;
+}
+
+.section-title {
+  text-align:center;
+  max-width:680px;
+  margin:0 auto 50px;
+}
+
+.section-title h2 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.5px;
+  margin:15px 0;
+}
+
+.section-title p {
+  color:#718094;
+}
+
+.eyebrow-dark {
+  color:#079b89;
+}
+
+.grid-3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card {
+  padding:28px;
+  border:1px solid #e8edf1;
+  border-radius:13px;
+  transition:.3s;
+  background:white;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  box-shadow:0 20px 45px #0b172814;
+  border-color:#b5ece3;
+}
+
+.icon {
+  width:49px;
+  height:49px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#e5faf5;
+  color:#079b89;
+  font-size:23px;
+  margin-bottom:22px;
+}
+
+.card h3 {
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+.card p {
+  color:#758397;
+  font-size:13px;
+}
+
+/* How it works */
+
+.dark-section {
+  background:var(--navy);
+  color:white;
+}
+
+.dark-section .section-title h2 {color:white}
+.dark-section .section-title p {color:#a7b7c6}
+
+.step {
+  border:1px solid #ffffff20;
+  border-radius:12px;
+  padding:28px;
+  background:#ffffff08;
+}
+
+.step-number {
+  color:var(--teal);
+  font-size:12px;
+  font-weight:800;
+}
+
+.step h3 {
+  margin:17px 0 10px;
+}
+
+.step p {
+  color:#aab8c6;
+  font-size:13px;
+}
+
+/* Free guide */
+
+.guide {
+  background:#eff9f7;
+}
+
+.guide-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+
+.guide h2 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(32px,4vw,45px);
+  line-height:1.2;
+  margin:15px 0;
+}
+
+.guide p {
+  color:#66758a;
+  margin:15px 0;
+}
+
+.guide ul {
+  list-style:none;
+  margin:25px 0;
+}
+
+.guide li {
+  padding:7px 0;
+  color:#526276;
+  font-size:13px;
+}
+
+.guide li:before {
+  content:"✓";
+  color:#079b89;
+  font-weight:800;
+  margin-right:12px;
+}
+
+.guide-cover {
+  max-width:290px;
+  min-height:370px;
+  margin:auto;
+  padding:35px 27px;
+  color:white;
+  background:linear-gradient(145deg,#091727,#164a5a);
+  border-radius:9px;
+  box-shadow:20px 25px 50px #0b17282b;
+  transform:rotate(4deg);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.guide-cover small {
+  color:var(--teal);
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.guide-cover h3 {
+  font-size:29px;
+  line-height:1.3;
+}
+
+.guide-cover h3 span {color:var(--teal)}
+
+.guide-cover p {
+  color:#9eb2c0;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* Contact */
+
+.contact {
+  background:#f6f8fa;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:start;
+}
+
+.contact-copy h2 {
+  font-family:Manrope,sans-serif;
+  font-size:43px;
+  line-height:1.2;
+  margin:15px 0;
+}
+
+.contact-copy p {color:#728095}
+
+form {
+  background:white;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 15px 45px #0b17280d;
+}
+
+form h3 {
+  margin-bottom:20px;
+  font-size:21px;
+}
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #dce4e9;
+  border-radius:6px;
+  margin-top:7px;
+  outline:none;
+}
+
+input:focus,select:focus {
+  border-color:var(--teal);
+}
+
+.consent {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-weight:400;
+  color:#647489;
+}
+
+.consent input {
+  width:auto;
+  margin-top:4px;
+}
+
+form button {width:100%}
+
+#form-status {
+  color:#9b4b40;
+  font-size:11px;
+  margin-top:12px;
+}
+
+/* Footer */
+
+footer {
+  background:#071321;
+  color:#a7b5c4;
+  padding:35px 0;
+  font-size:12px;
+}
+
+.footer-flex {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* Responsive */
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
+
+@media(max-width:800px) {
+  .hero-grid,.guide-grid,.contact-grid {
+    grid-template-columns:1fr;
+  }
+  .hero {padding:75px 0}
+  .hero-grid {gap:45px}
+  .grid-3 {grid-template-columns:1fr 1fr}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:var(--navy);
+    flex-direction:column;
+  }
+  .nav-links.show {display:flex}
+  .menu-btn {display:block}
+}
+
+@media(max-width:550px) {
+  .grid-3 {grid-template-columns:1fr}
+  .form-row {grid-template-columns:1fr}
+  .hero h1 {font-size:43px}
+  section.content {padding:70px 0}
+  .guide-grid {gap:40px}
+  .contact-copy h2 {font-size:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#">PitStopPulse <span>AI</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#solutions">Solutions</a>
+      <a href="#how">How it works</a>
+      <a href="#guide">Free Guide</a>
+      <a href="#contact" class="btn">Book a Demo ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="container hero-grid">
+
+<div>
+<div class="eyebrow">✦ AUTOMOTIVE CUSTOMER AUTOMATION</div>
+
+<h1>
+Never lose a customer because you
+<span>forgot to follow up.</span>
+</h1>
+
+<p>
+Your workshop deserves more than manual reminders.
+PitStopPulse AI helps garages automate customer follow-ups,
+vehicle service reminders and appointment enquiries.
+</p>
+
+<div class="actions">
+<a href="#guide" class="btn">Download Free Guide ↓</a>
+<a href="#contact" class="btn btn-outline">Book a Free Demo ↗</a>
+</div>
+
+<div class="hero-note">
+✓ Built for garages · Workshops · Service centres · Dealerships
+</div>
+</div>
+
+<div class="dashboard">
+<div class="dash-head">
+<span>● WORKSHOP DASHBOARD</span>
+<span class="live">● SMART WORKFLOW</span>
+</div>
+
+<div class="dash-title">Customer Follow-up Overview</div>
+
+<div class="stats">
+<div class="stat">
+<small>Customer records</small>
+<strong>128</strong>
+<span>Organised records</span>
+</div>
+<div class="stat">
+<small>Next actions</small>
+<strong>24</strong>
+<span>Follow-ups to plan</span>
+</div>
+</div>
+
+<div class="activity">
+<h4>UPCOMING CUSTOMER TOUCHPOINTS</h4>
+<div class="activity-item">
+<span>Rahul K. · Vehicle reminder</span>
+<span>Today</span>
+</div>
+<div class="activity-item">
+<span>Shweta P. · Booking follow-up</span>
+<span>Tomorrow</span>
+</div>
+<div class="activity-item">
+<span>Arjun M. · Feedback request</span>
+<span>Friday</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="content" id="solutions">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow eyebrow-dark">OUR SOLUTIONS</div>
+<h2>Turn every service visit into a lasting customer relationship.</h2>
+<p>Practical AI-powered automation for your automotive business.</p>
+</div>
+
+<div class="grid-3">
+
+<div class="card">
+<div class="icon">◷</div>
+<h3>WhatsApp Service Reminders</h3>
+<p>Keep customers informed about recommended upcoming vehicle services.</p>
+</div>
+
+<div class="card">
+<div class="icon">↻</div>
+<h3>Automated Follow-ups</h3>
+<p>Build consistent communication after service completion.</p>
+</div>
+
+<div class="card">
+<div class="icon">▦</div>
+<h3>Appointment Booking</h3>
+<p>Collect booking requests and streamline appointment coordination.</p>
+</div>
+
+<div class="card">
+<div class="icon">✧</div>
+<h3>AI WhatsApp Receptionist</h3>
+<p>Handle common enquiries and collect customer information.</p>
+</div>
+
+<div class="card">
+<div class="icon">☆</div>
+<h3>Feedback Collection</h3>
+<p>Request feedback and help your workshop improve customer experience.</p>
+</div>
+
+<div class="card">
+<div class="icon">♧</div>
+<h3>Customer Retention</h3>
+<p>Organise customer journeys and encourage repeat business.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="content dark-section" id="how">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">HOW IT WORKS</div>
+<h2>A smarter workshop in three simple steps.</h2>
+<p>Start with a clear process and automate as your business grows.</p>
+</div>
+
+<div class="grid-3">
+<div class="step">
+<div class="step-number">STEP 01</div>
+<h3>Capture customer details</h3>
+<p>Maintain customer, vehicle and service history records.</p>
+</div>
+<div class="step">
+<div class="step-number">STEP 02</div>
+<h3>Plan service reminders</h3>
+<p>Use service history and advisor recommendations to plan follow-ups.</p>
+</div>
+<div class="step">
+<div class="step-number">STEP 03</div>
+<h3>Reconnect automatically</h3>
+<p>Send permission-based reminders and coordinate customer bookings.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="content guide" id="guide">
+<div class="container guide-grid">
+
+<div>
+<div class="eyebrow eyebrow-dark">FREE WORKSHOP RESOURCE</div>
+<h2>The 90-Day Vehicle Service Reminder System</h2>
+<p>
+A practical guide to help garage owners organise customer records,
+plan follow-ups and improve workshop communication.
+</p>
+
+<ul>
+<li>Customer and vehicle register</li>
+<li>90-day follow-up planning framework</li>
+<li>Ready-to-use WhatsApp templates</li>
+<li>Weekly workshop checklist</li>
+<li>Monthly performance scorecard</li>
+</ul>
+
+<a class="btn" href="assets/PitStopPulse_90_Day_Vehicle_Service_Reminder_System.pdf" download>
+Download Free PDF ↓
+</a>
+
+<p style="font-size:11px">
+Add your actual PDF to the assets folder to enable the download.
+</p>
+</div>
+
+<div class="guide-cover">
+<small>PITSTOPPULSE AI</small>
+<h3>THE 90-DAY<br><span>VEHICLE SERVICE</span><br>REMINDER SYSTEM</h3>
+<p>A PRACTICAL WORKSHOP PLAYBOOK</p>
+</div>
+
+</div>
+</section>
+
+<section class="content contact" id="contact">
+<div class="container contact-grid">
+
+<div class="contact-copy">
+<div class="eyebrow eyebrow-dark">LET'S TALK BUSINESS</div>
+<h2>Ready to make your workshop more connected?</h2>
+<p>
+Tell us about your business and the customer follow-up process
+you want to improve. Let's explore the right automation solution.
+</p>
+</div>
+
+<form id="leadForm">
+<h3>Request a Free Consultation</h3>
+
+<div class="form-row">
+<label>Full name
+<input name="name" required placeholder="Your name">
+</label>
+<label>Business name
+<input name="business_name" required placeholder="Garage name">
+</label>
+</div>
+
+<div class="form-row">
+<label>WhatsApp number
+<input name="whatsapp" type="tel" required placeholder="+91 98765 43210">
+</label>
+<label>City
+<input name="city" required placeholder="Your city">
+</label>
+</div>
+
+<label>Business type
+<select name="business_type" required>
+<option value="">Select business type</option>
+<option>Independent Garage</option>
+<option>Car Service Centre</option>
+<option>Multi-brand Workshop</option>
+<option>Dealership</option>
+<option>Two-wheeler Workshop</option>
+<option>Other</option>
+</select>
+</label>
+
+<label class="consent">
+<input type="checkbox" name="consent" required>
+<span>I agree to be contacted regarding this enquiry.</span>
+</label>
+
+<label class="consent">
+<input type="checkbox" name="marketing_consent">
+<span>I would also like to receive occasional product updates (optional).</span>
+</label>
+
+<button class="btn" type="submit">Send Enquiry →</button>
+
+<p id="form-status" role="status">
+Form is in demo mode. No information is currently saved or transmitted.
+</p>
+</form>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-flex">
+<div>
+<strong style="color:white;font-size:19px">PitStopPulse <span style="color:#16c5ad">AI</span></strong>
+<p>Every Customer. Every Service. Right on Time.</p>
+</div>
+<div>© <span id="year"></span> PitStopPulse AI. All rights reserved.</div>
+</div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('show'));
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('leadForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const status = document.getElementById('form-status');
+  status.textContent =
+    'Your enquiry has NOT been sent. Connect a secure backend endpoint to enable submissions.';
+});
+</script>
+
+</body>
+</html>
